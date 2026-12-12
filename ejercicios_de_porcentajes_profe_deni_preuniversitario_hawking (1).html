@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Porcentajes | Profe Deni - Preuniversitario Hawking</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos elegantes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti para celebrar buenos resultados -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        hawking: {
+                            navy: '#0A1128',      // Azul muy oscuro (fondo principal / acentos)
+                            dark: '#101D42',      // Azul oscuro elegante (tarjetas)
+                            blue: '#1E3A8A',      // Azul medio para bordes/hover
+                            red: '#E11D48',       // Rojo vibrante institucional
+                            redHover: '#BE123C',  // Rojo oscuro para hover
+                            light: '#F8FAFC'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: radial-gradient(circle at top right, #162447 0%, #0A1128 60%, #050814 100%);
+            min-height: 100vh;
+            color: #F8FAFC;
+        }
+        .glass-card {
+            background: rgba(16, 29, 66, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+        }
+        .option-btn {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            border-color: #E11D48;
+            background-color: rgba(225, 29, 72, 0.12);
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between antialiased selection:bg-hawking-red selection:text-white">
+
+    <!-- Barra Superior Institucional -->
+    <header class="w-full border-b border-white/10 bg-hawking-navy/90 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <!-- Logo / Marca Preuniversitario Oficial -->
+            <div class="flex items-center gap-3 bg-white px-4 py-2 rounded-2xl shadow-lg border border-white/20">
+                <img src="image_7f96f1.png" alt="Logo Preuniversitario Hawking" class="h-10 sm:h-11 w-auto object-contain"
+                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                <!-- Respaldo vectorial fiel al logo oficial en caso de abrir el HTML sin la imagen externa -->
+                <div class="hidden flex items-center gap-2.5">
+                    <svg class="h-10 w-auto" viewBox="0 0 110 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Orejas y Cabeza del Búho -->
+                        <path d="M18 8C28 14 40 16 55 16C70 16 82 14 92 8C90 16 85 21 80 23C88 30 93 41 93 53H17C17 41 22 30 30 23C25 21 20 16 18 8Z" fill="#1B2A4A"/>
+                        <!-- Ojos blancos -->
+                        <circle cx="37" cy="40" r="15" fill="#FFFFFF"/>
+                        <circle cx="73" cy="40" r="15" fill="#FFFFFF"/>
+                        <!-- Pupilas -->
+                        <circle cx="39" cy="43" r="6.5" fill="#0F172A"/>
+                        <circle cx="71" cy="43" r="6.5" fill="#0F172A"/>
+                        <!-- Pico amarillo -->
+                        <polygon points="55,44 49,52 55,60 61,52" fill="#FACC15"/>
+                        <!-- Libro Rojo -->
+                        <path d="M5 55L53 64V92L5 80V55Z" fill="#E11D48"/>
+                        <path d="M105 55L57 64V92L105 80V55Z" fill="#E11D48"/>
+                    </svg>
+                    <div class="leading-none">
+                        <span class="text-[11px] font-bold tracking-widest text-[#1B2A4A] block">PREUNIVERSITARIO</span>
+                        <span class="font-heading font-extrabold text-xl tracking-tight text-[#E11D48]">HAWKING</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sello Profe Deni -->
+            <div class="flex items-center gap-3 bg-white/5 px-4 py-2 rounded-full border border-white/10">
+                <div class="w-8 h-8 rounded-full bg-hawking-red flex items-center justify-center text-white font-bold text-sm shadow-inner">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+                <div class="text-sm">
+                    <span class="text-slate-300">Clases con</span>
+                    <span class="font-heading font-bold text-white ml-1">Profe Deni</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6 my-4">
+        <div class="w-full max-w-3xl">
+
+            <!-- PANTALLA 1: BIENVENIDA -->
+            <section id="welcome-screen" class="glass-card rounded-3xl p-6 sm:p-10 text-center fade-in relative overflow-hidden">
+                <!-- Decoración de fondo -->
+                <div class="absolute -top-24 -right-24 w-48 h-48 bg-hawking-red/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <!-- Distintivo del Logo Oficial en la Portada -->
+                <div class="inline-flex items-center justify-center bg-white px-5 py-3 rounded-2xl shadow-xl mb-5 border border-white/30">
+                    <img src="image_7f96f1.png" alt="Preuniversitario Hawking" class="h-12 sm:h-14 w-auto object-contain"
+                         onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                    <div class="hidden flex items-center gap-3">
+                        <svg class="h-12 w-auto" viewBox="0 0 110 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 8C28 14 40 16 55 16C70 16 82 14 92 8C90 16 85 21 80 23C88 30 93 41 93 53H17C17 41 22 30 30 23C25 21 20 16 18 8Z" fill="#1B2A4A"/>
+                            <circle cx="37" cy="40" r="15" fill="#FFFFFF"/>
+                            <circle cx="73" cy="40" r="15" fill="#FFFFFF"/>
+                            <circle cx="39" cy="43" r="6.5" fill="#0F172A"/>
+                            <circle cx="71" cy="43" r="6.5" fill="#0F172A"/>
+                            <polygon points="55,44 49,52 55,60 61,52" fill="#FACC15"/>
+                            <path d="M5 55L53 64V92L5 80V55Z" fill="#E11D48"/>
+                            <path d="M105 55L57 64V92L105 80V55Z" fill="#E11D48"/>
+                        </svg>
+                        <div class="text-left leading-none">
+                            <span class="text-xs font-bold tracking-widest text-[#1B2A4A] block">PREUNIVERSITARIO</span>
+                            <span class="font-heading font-extrabold text-2xl tracking-tight text-[#E11D48]">HAWKING</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="block">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-hawking-red/20 border border-hawking-red/40 text-rose-300 text-xs sm:text-sm font-semibold mb-6">
+                        <i class="fa-solid fa-star text-hawking-red"></i> Entrenamiento Tipo Examen de Admisión
+                    </div>
+                </div>
+
+                <h2 class="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-4 leading-tight">
+                    Domina los <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 to-hawking-red">Porcentajes</span>
+                </h2>
+
+                <p class="text-slate-300 text-base sm:text-lg max-w-xl mx-auto mb-8 leading-relaxed">
+                    ¡Hola! Soy la <strong class="text-white">Profe Deni</strong>. He preparado este reto interactivo de <strong class="text-rose-400">10 ejercicios clave</strong> del <strong class="text-white">Preuniversitario Hawking</strong> para que pongas a prueba tu agilidad mental y razonamiento matemático.
+                </p>
+
+                <!-- Input opcional para el nombre del estudiante -->
+                <div class="max-w-md mx-auto mb-8">
+                    <label for="student-name" class="block text-left text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                        Tu Nombre Completo (Opcional para tu certificado de nota)
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </span>
+                        <input type="text" id="student-name" placeholder="Ej. Camila Pérez"
+                            class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-hawking-navy/80 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-hawking-red focus:ring-2 focus:ring-hawking-red/30 transition">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto mb-8 text-left">
+                    <div class="bg-hawking-navy/60 p-3.5 rounded-2xl border border-white/5">
+                        <i class="fa-solid fa-list-ol text-hawking-red text-lg mb-1"></i>
+                        <div class="text-xs text-slate-400">Cantidad</div>
+                        <div class="font-bold text-white text-sm sm:text-base">10 Retos</div>
+                    </div>
+                    <div class="bg-hawking-navy/60 p-3.5 rounded-2xl border border-white/5">
+                        <i class="fa-solid fa-lightbulb text-amber-400 text-lg mb-1"></i>
+                        <div class="text-xs text-slate-400">Feedback</div>
+                        <div class="font-bold text-white text-sm sm:text-base">Paso a Paso</div>
+                    </div>
+                    <div class="bg-hawking-navy/60 p-3.5 rounded-2xl border border-white/5">
+                        <i class="fa-solid fa-award text-emerald-400 text-lg mb-1"></i>
+                        <div class="text-xs text-slate-400">Nivel</div>
+                        <div class="font-bold text-white text-sm sm:text-base">Preuniversitario</div>
+                    </div>
+                </div>
+
+                <button onclick="startQuiz()"
+                    class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-hawking-red to-rose-700 hover:from-hawking-redHover hover:to-rose-800 text-white font-heading font-bold text-lg shadow-xl shadow-hawking-red/30 transition-all transform hover:scale-105 active:scale-95 flex items-center justify-center gap-3 mx-auto cursor-pointer">
+                    <span>¡Comenzar Evaluación!</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </section>
+
+            <!-- PANTALLA 2: CUESTIONARIO INTERACTIVO -->
+            <section id="quiz-screen" class="hidden glass-card rounded-3xl p-6 sm:p-8 fade-in">
+                <!-- Cabecera de progreso -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span id="question-counter" class="text-sm font-bold uppercase tracking-wider text-rose-400 bg-hawking-red/15 px-3.5 py-1.5 rounded-lg border border-hawking-red/30">
+                        Ejercicio 1 de 10
+                    </span>
+                    <div class="flex items-center gap-4 text-sm font-medium text-slate-300">
+                        <span><i class="fa-solid fa-check-circle text-emerald-400 mr-1"></i> Aciertos: <strong id="score-display" class="text-white">0</strong></span>
+                    </div>
+                </div>
+
+                <!-- Barra de progreso -->
+                <div class="w-full h-2.5 bg-hawking-navy rounded-full overflow-hidden mb-8 border border-white/10">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-500 via-hawking-red to-rose-500 transition-all duration-500" style="width: 10%"></div>
+                </div>
+
+                <!-- Enunciado de la pregunta -->
+                <div class="mb-6">
+                    <span id="question-tag" class="text-xs font-semibold text-blue-300 uppercase tracking-wider block mb-2">
+                        Cálculo Directo
+                    </span>
+                    <h3 id="question-text" class="font-heading text-xl sm:text-2xl font-bold text-white leading-snug">
+                        Cargando pregunta...
+                    </h3>
+                </div>
+
+                <!-- Opciones de respuesta -->
+                <div id="options-container" class="space-y-3 mb-6">
+                    <!-- Botones generados dinámicamente -->
+                </div>
+
+                <!-- Caja de Explicación de la Profe Deni -->
+                <div id="explanation-box" class="hidden rounded-2xl p-5 mb-6 border transition-all">
+                    <div class="flex items-start gap-3.5">
+                        <div id="feedback-icon" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-lg mt-0.5">
+                            <!-- Icono dinámico -->
+                        </div>
+                        <div>
+                            <h4 id="feedback-title" class="font-heading font-bold text-base sm:text-lg mb-1">
+                                <!-- Título dinámico -->
+                            </h4>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                                <i class="fa-solid fa-wand-magic-sparkles text-rose-400 mr-1"></i> Tip de la Profe Deni:
+                            </p>
+                            <p id="explanation-text" class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                                <!-- Explicación paso a paso -->
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botón Siguiente -->
+                <div class="flex justify-end">
+                    <button id="next-btn" onclick="nextQuestion()" class="hidden px-7 py-3.5 rounded-xl bg-hawking-red hover:bg-hawking-redHover text-white font-heading font-bold text-base shadow-lg shadow-hawking-red/25 transition-all flex items-center gap-2 cursor-pointer">
+                        <span id="next-btn-text">Siguiente Ejercicio</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- PANTALLA 3: RESULTADOS FINALES -->
+            <section id="result-screen" class="hidden glass-card rounded-3xl p-6 sm:p-10 text-center fade-in">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-hawking-red to-rose-800 text-white text-3xl shadow-xl shadow-hawking-red/30 mb-5 border-2 border-white/20">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+
+                <span class="text-xs font-bold uppercase tracking-widest text-rose-400 block mb-1">
+                    Reporte Oficial • Preuniversitario Hawking
+                </span>
+                <h2 id="result-student-title" class="font-heading text-2xl sm:text-3xl font-extrabold text-white mb-2">
+                    ¡Excelente trabajo!
+                </h2>
+                <p id="result-message" class="text-slate-300 text-sm sm:text-base max-w-lg mx-auto mb-8">
+                    Mensaje personalizado de la Profe Deni.
+                </p>
+
+                <!-- Tarjeta de Puntaje -->
+                <div class="bg-hawking-navy/90 border border-white/10 rounded-2xl p-6 max-w-md mx-auto mb-8">
+                    <div class="text-sm text-slate-400 uppercase tracking-wider font-semibold mb-1">Calificación Final</div>
+                    <div class="flex items-baseline justify-center gap-2">
+                        <span id="final-score" class="font-heading text-5xl sm:text-6xl font-extrabold text-white">0</span>
+                        <span class="text-2xl font-bold text-slate-400">/ 10</span>
+                    </div>
+                    <div class="mt-3 inline-block px-4 py-1 rounded-full text-sm font-bold" id="percentage-badge">
+                        0% de efectividad
+                    </div>
+                </div>
+
+                <!-- Resumen rápido de respuestas -->
+                <div class="text-left max-w-xl mx-auto mb-8">
+                    <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-slate-400 mb-3">
+                        Resumen de tu desempeño:
+                    </h4>
+                    <div id="summary-list" class="space-y-2 max-h-56 overflow-y-auto pr-2">
+                        <!-- Lista de aciertos y errores -->
+                    </div>
+                </div>
+
+                <!-- Botones de Acción -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button onclick="restartQuiz()"
+                        class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-hawking-red hover:bg-hawking-redHover text-white font-heading font-bold shadow-lg shadow-hawking-red/30 transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>Intentar de Nuevo</span>
+                    </button>
+                    <button onclick="copyShareResult()"
+                        class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-heading font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-share-nodes text-rose-400"></i>
+                        <span id="copy-btn-text">Copiar Resultado para Profe Deni</span>
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer class="w-full border-t border-white/10 bg-hawking-navy/95 py-4 px-4 text-center text-xs sm:text-sm text-slate-400">
+        <p>
+            Diseñado con <i class="fa-solid fa-heart text-hawking-red mx-0.5"></i> por <strong class="text-white">Profe Deni</strong> • <strong class="text-rose-400">Preuniversitario Hawking</strong> — Preparación de Alto Nivel
+        </p>
+    </footer>
+
+    <!-- Lógica del Cuestionario -->
+    <script>
+        // Banco de 10 Ejercicios Tipo Examen Preuniversitario
+        const questions = [
+            {
+                tag: "1. Cálculo Directo Rápido",
+                question: "¿Cuál es el 35% de 240?",
+                options: ["72", "84", "96", "68"],
+                correct: 1,
+                explanation: "Recuerda el truco rápido: el 10% de 240 es 24. Entonces el 30% es 24 × 3 = 72, y el 5% es la mitad de 24 (12). Sumamos: 72 + 12 = 84."
+            },
+            {
+                tag: "2. Descuentos Comerciales",
+                question: "Una laptop en el Preuniversitario cuesta $800, pero por pago en efectivo tiene un 15% de descuento. ¿Cuánto se pagará finalmente?",
+                options: ["$650", "$720", "$680", "$785"],
+                correct: 2,
+                explanation: "Si te descuentan el 15%, terminas pagando el 85% del valor. Calculamos: 800 × 0.85 = $680 (o el 15% de 800 es 120; 800 - 120 = $680)."
+            },
+            {
+                tag: "3. Cálculo del Total (Regla de Tres)",
+                question: "En un aula del Preuniversitario Hawking hay 18 mujeres, lo que representa el 60% del total de estudiantes. ¿Cuántos estudiantes hay en total en esa aula?",
+                options: ["24 estudiantes", "30 estudiantes", "36 estudiantes", "28 estudiantes"],
+                correct: 1,
+                explanation: "Si el 60% equivale a 18, dividimos 18 ÷ 6 = 3 (eso es el 10%). Multiplicamos por 10 para hallar el 100%: 3 × 10 = 30 estudiantes en total."
+            },
+            {
+                tag: "4. Aumentos e Impuestos (IVA)",
+                question: "Un libro de razonamiento matemático cuesta $25 sin impuestos. Si se le aplica un IVA del 15%, ¿cuál es su precio final?",
+                options: ["$28.75", "$27.50", "$29.25", "$26.50"],
+                correct: 0,
+                explanation: "El 10% de 25 es 2.50, y el 5% es la mitad (1.25). El 15% de IVA es 2.50 + 1.25 = $3.75. Sumamos al precio base: 25 + 3.75 = $28.75."
+            },
+            {
+                tag: "5. Variación Porcentual",
+                question: "El precio de una calculadora científica subió de $20 a $25. ¿En qué porcentaje aumentó su precio?",
+                options: ["5%", "20%", "25%", "15%"],
+                correct: 2,
+                explanation: "El aumento fue de $5 respecto al precio original ($20). Dividimos el aumento entre el valor inicial: 5 / 20 = 1/4 = 0.25, lo que equivale al 25%."
+            },
+            {
+                tag: "6. Descuentos Sucesivos (¡Clásico de Examen!)",
+                question: "Una mochila tiene dos descuentos sucesivos del 20% y luego del 10%. ¿A qué descuento único equivalen?",
+                options: ["30%", "28%", "25%", "32%"],
+                correct: 1,
+                explanation: "¡Cuidado con sumar directo! Si cuesta $100: tras el primer descuento (20%) queda en $80. Luego sacamos el 10% de $80 (que es $8) y queda en $72. De 100 a 72 bajó un 28%."
+            },
+            {
+                tag: "7. Porcentaje de un Porcentaje",
+                question: "Calcula el 20% del 50% de 600.",
+                options: ["120", "60", "30", "90"],
+                correct: 1,
+                explanation: "El 50% de 600 es la mitad, es decir, 300. Ahora calculamos el 20% de 300: (20 × 300) / 100 = 60."
+            },
+            {
+                tag: "8. Razones y Porcentajes",
+                question: "En un simulacro de 80 preguntas, un estudiante respondió correctamente 68. ¿Qué porcentaje de aciertos obtuvo?",
+                options: ["80%", "82%", "85%", "88%"],
+                correct: 2,
+                explanation: "Dividimos los aciertos entre el total: 68 / 80. Simplificando entre 4 nos da 17 / 20. Multiplicamos arriba y abajo por 5: 85 / 100 = 85%."
+            },
+            {
+                tag: "9. Ganancias sobre Costo",
+                question: "Un comerciante vende un artículo en $130 ganando el 30% sobre el precio de costo. ¿Cuánto le costó originalmente el artículo?",
+                options: ["$91", "$100", "$95", "$105"],
+                correct: 1,
+                explanation: "El precio de venta ($130) incluye el 100% del costo más el 30% de ganancia, es decir, el 130%. Si 130% = $130, entonces el 100% (costo) es $100."
+            },
+            {
+                tag: "10. Geometría y Porcentajes",
+                question: "Si el lado de un cuadrado aumenta en un 20%, ¿en qué porcentaje aumenta su área?",
+                options: ["20%", "40%", "44%", "36%"],
+                correct: 2,
+                explanation: "Supón que el lado mide 10 (Área = 10 × 10 = 100). Si aumenta 20%, el nuevo lado es 12 (Nueva Área = 12 × 12 = 144). El área pasó de 100 a 144, ¡aumentó un 44%!"
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let studentName = "";
+        let userAnswers = [];
+
+        // Referencias DOM
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+
+        function startQuiz() {
+            const nameInput = document.getElementById('student-name').value.trim();
+            studentName = nameInput ? nameInput : "Estudiante Hawking";
+            
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers = [];
+
+            welcomeScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = questions[currentQuestionIndex];
+            
+            // Actualizar textos y barra de progreso
+            document.getElementById('question-counter').textContent = `Ejercicio ${currentQuestionIndex + 1} de ${questions.length}`;
+            document.getElementById('score-display').textContent = score;
+            document.getElementById('progress-bar').style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
+            document.getElementById('question-tag').textContent = q.tag;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Ocultar explicación y botón siguiente
+            const expBox = document.getElementById('explanation-box');
+            expBox.classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            // Renderizar opciones
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const letters = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((optionText, index) => {
+                const button = document.createElement('button');
+                button.className = 'option-btn w-full text-left p-4 rounded-2xl bg-hawking-navy/70 border border-white/15 text-white flex items-center gap-4 cursor-pointer';
+                button.onclick = () => selectAnswer(index, button);
+
+                button.innerHTML = `
+                    <span class="w-9 h-9 rounded-xl bg-white/10 font-heading font-bold text-sm flex items-center justify-center shrink-0 transition-colors letter-badge">
+                        ${letters[index]}
+                    </span>
+                    <span class="font-medium text-base sm:text-lg">${optionText}</span>
+                `;
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function selectAnswer(selectedIndex, selectedButton) {
+            const q = questions[currentQuestionIndex];
+            const buttons = document.querySelectorAll('.option-btn');
+            const isCorrect = selectedIndex === q.correct;
+
+            // Deshabilitar todos los botones
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('cursor-pointer');
+                const badge = btn.querySelector('.letter-badge');
+
+                if (idx === q.correct) {
+                    btn.classList.remove('bg-hawking-navy/70', 'border-white/15');
+                    btn.classList.add('bg-emerald-950/80', 'border-emerald-500', 'text-emerald-100');
+                    badge.classList.remove('bg-white/10');
+                    badge.classList.add('bg-emerald-500', 'text-white');
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.remove('bg-hawking-navy/70', 'border-white/15');
+                    btn.classList.add('bg-rose-950/80', 'border-hawking-red', 'text-rose-100');
+                    badge.classList.remove('bg-white/10');
+                    badge.classList.add('bg-hawking-red', 'text-white');
+                    badge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            // Actualizar puntaje y registro
+            if (isCorrect) {
+                score++;
+                document.getElementById('score-display').textContent = score;
+            }
+
+            userAnswers.push({
+                questionNum: currentQuestionIndex + 1,
+                tag: q.tag,
+                isCorrect: isCorrect,
+                chosen: q.options[selectedIndex],
+                correctAns: q.options[q.correct]
+            });
+
+            // Mostrar retroalimentación de la Profe Deni
+            const expBox = document.getElementById('explanation-box');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const explanationText = document.getElementById('explanation-text');
+
+            expBox.classList.remove('hidden', 'bg-emerald-950/50', 'border-emerald-500/40', 'bg-rose-950/50', 'border-hawking-red/40');
+            feedbackIcon.classList.remove('bg-emerald-500/20', 'text-emerald-400', 'bg-hawking-red/20', 'text-rose-400');
+
+            if (isCorrect) {
+                expBox.classList.add('bg-emerald-950/50', 'border-emerald-500/40');
+                feedbackIcon.classList.add('bg-emerald-500/20', 'text-emerald-400');
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+                feedbackTitle.textContent = "¡Correcto! Muy bien razonado";
+                feedbackTitle.className = "font-heading font-bold text-base sm:text-lg mb-1 text-emerald-400";
+            } else {
+                expBox.classList.add('bg-rose-950/50', 'border-hawking-red/40');
+                feedbackIcon.classList.add('bg-hawking-red/20', 'text-rose-400');
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i>';
+                feedbackTitle.textContent = "¡Atención! Revisemos el procedimiento";
+                feedbackTitle.className = "font-heading font-bold text-base sm:text-lg mb-1 text-rose-400";
+            }
+
+            explanationText.textContent = q.explanation;
+
+            // Mostrar botón siguiente
+            const nextBtn = document.getElementById('next-btn');
+            const nextBtnText = document.getElementById('next-btn-text');
+            nextBtn.classList.remove('hidden');
+            nextBtnText.textContent = currentQuestionIndex === questions.length - 1 ? "Ver Mi Calificación Final" : "Siguiente Ejercicio";
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const percentage = Math.round((score / questions.length) * 100);
+            document.getElementById('final-score').textContent = score;
+            
+            const badge = document.getElementById('percentage-badge');
+            badge.textContent = `${percentage}% de efectividad`;
+
+            const titleEl = document.getElementById('result-student-title');
+            const msgEl = document.getElementById('result-message');
+
+            if (score >= 9) {
+                titleEl.textContent = `¡Extraordinario, ${studentName}!`;
+                msgEl.textContent = "Tienes un dominio impecable de los porcentajes. Estás más que listo/a para brillar en tu examen de ingreso. ¡Sigue así!";
+                badge.className = "mt-3 inline-block px-4 py-1 rounded-full text-sm font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+                launchConfetti();
+            } else if (score >= 7) {
+                titleEl.textContent = `¡Buen trabajo, ${studentName}!`;
+                msgEl.textContent = "Vas por muy buen camino en el Preuniversitario Hawking. Repasa los pequeños detalles en los que fallaste y alcanzarás la perfección.";
+                badge.className = "mt-3 inline-block px-4 py-1 rounded-full text-sm font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30";
+                launchConfetti();
+            } else {
+                titleEl.textContent = `¡Sigue practicando, ${studentName}!`;
+                msgEl.textContent = "No te desanimes, cada error es una oportunidad para aprender. Revisa las explicaciones de la Profe Deni e inténtalo nuevamente.";
+                badge.className = "mt-3 inline-block px-4 py-1 rounded-full text-sm font-bold bg-hawking-red/20 text-rose-300 border border-hawking-red/30";
+            }
+
+            // Generar lista de resumen
+            const summaryList = document.getElementById('summary-list');
+            summaryList.innerHTML = '';
+
+            userAnswers.forEach(item => {
+                const row = document.createElement('div');
+                row.className = `p-3 rounded-xl border text-xs sm:text-sm flex items-center justify-between gap-2 ${
+                    item.isCorrect 
+                    ? 'bg-emerald-950/30 border-emerald-500/20 text-emerald-200' 
+                    : 'bg-rose-950/30 border-hawking-red/20 text-rose-200'
+                }`;
+
+                row.innerHTML = `
+                    <div class="flex items-center gap-2.5 truncate">
+                        <i class="fa-solid ${item.isCorrect ? 'fa-check text-emerald-400' : 'fa-xmark text-hawking-red'}"></i>
+                        <span class="font-semibold truncate">${item.tag}</span>
+                    </div>
+                    <div class="shrink-0 text-right">
+                        ${item.isCorrect 
+                            ? `<span class="font-bold text-emerald-400">${item.correctAns}</span>` 
+                            : `<span class="line-through opacity-70 mr-1">${item.chosen}</span> <span class="font-bold text-white">→ ${item.correctAns}</span>`
+                        }
+                    </div>
+                `;
+                summaryList.appendChild(row);
+            });
+        }
+
+        function restartQuiz() {
+            startQuiz();
+        }
+
+        function copyShareResult() {
+            const textToCopy = `🎓 *PREUNIVERSITARIO HAWKING* 🎓\n👩‍🏫 *Clase:* Porcentajes con Profe Deni\n👤 *Estudiante:* ${studentName}\n🏆 *Calificación:* ${score}/10 (${Math.round((score/10)*100)}%)\n¡Entrenando para el ingreso universitario! 🚀`;
+            
+            const tempInput = document.createElement("textarea");
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            const btnText = document.getElementById('copy-btn-text');
+            btnText.textContent = "¡Copiado al portapapeles!";
+            setTimeout(() => {
+                btnText.textContent = "Copiar Resultado para Profe Deni";
+            }, 2500);
+        }
+
+        function launchConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 90,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#E11D48', '#1E3A8A', '#FFFFFF', '#FBBF24']
+                });
+            }
+        }
+    </script>
+</body>
+</html>
